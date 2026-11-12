@@ -5,6 +5,7 @@
     ViewData["Title"] = "Series";
 }
 
+<h2>Create new series</h2>
     <form method="post" asp-page-handler="MakeSeries">
         <input name="title" />
         <input name="description" />
@@ -14,14 +15,31 @@
         <button type="submit">MakeSeries</button>
     </form>
 
-<form method="get" asp-page-handler="ReadSeries">
-    <input type="hidden" name="handler" value="ReadSeries" />
-    <input name="seriesId" value="1" />
-    <button type="submit">ReadSeries</button>
-</form>
+<h2>Retrieve series by Id</h2>
+    <form method="get" asp-page-handler="ReadSeries">
+        <input type="hidden" name="handler" value="ReadSeries" />
+        <input name="seriesId" value="1" />
+        <button type="submit">ReadSeries</button>
+    </form>
 
 @if (Model.SeriesInformation != null)
 {
     @Model.SeriesInformation.Title <br />
     @Model.SeriesInformation.Description <br />
 }
+
+<h2>Connect series to user</h2>
+    <form method="post" asp-page-handler="ConnectSeriesToUser">
+    <input type="hidden" name="handler" value="ConnectSeriesToUser" />
+    <input name="userId" value="1" />
+    <input name="seriesId" value="1" />
+    <button type="submit">ConnectSeriesToUser</button>
+    </form>
+
+<h2>Retrieve all series by UserId</h2>
+    <form method="get" asp-page-handler="ReadAllSeries">
+        <input type="hidden" name="handler" value="ReadAllSeries" />
+        <input name="userId" value="1" />
+        <button type="submit">ReadAllSeries</button>
+    </form>
+

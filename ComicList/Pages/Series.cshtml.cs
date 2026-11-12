@@ -34,5 +34,16 @@ namespace ComicList.Pages
             SeriesInformation = await _context.Series.FromSqlInterpolated(
             $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
         }
+
+        public async Task OnPostConnectSeriesToUser(int userId, int seriesId)
+        {
+            await _context.Database.ExecuteSqlInterpolatedAsync(
+            $"INSERT INTO user_series WHERE series_id ( ) VALUES ( )"
+            );
+        }
+
+        public List<Series> AllSeriesInformation;
+
+
     }
 }
