@@ -1,0 +1,33 @@
+﻿@page
+@model ComicList.Pages.UserModel
+
+@{
+    ViewData["Title"] = "Users";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+
+    <form method="post" asp-page-handler="AddUser">
+        <input name="userName" value="Tijs" />
+        <input name="email" value="tijs@mail.com" />
+        <button type="submit">AddUser</button>
+    </form>
+
+    <form method="get" asp-page-handler="ReadUser">
+        <input type="hidden" name="handler" value="ReadUser" />
+        <input name="userId" value="1" />
+        <button type="submit">ReadUser</button>
+    </form>
+
+    @if (Model.UserInformation != null)
+    {
+        @Model.UserInformation.UserName
+        <br />
+        @Model.UserInformation.Email
+    }
+    else
+    {
+        <b>geen user gevonden</b>
+    }
+</div>

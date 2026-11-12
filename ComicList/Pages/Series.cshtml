@@ -1,0 +1,27 @@
+﻿@page
+@model ComicList.Pages.SeriesModel
+
+@{
+    ViewData["Title"] = "Series";
+}
+
+    <form method="post" asp-page-handler="AddSeries">
+        <input name="title" />
+        <input name="description" />
+        <input name="genre" />
+        <input name="publishDate" type ="date" />
+        <input name="cover" />
+        <button type="submit">AddSeries</button>
+    </form>
+
+<form method="get" asp-page-handler="ReadSeries">
+    <input type="hidden" name="handler" value="ReadSeries" />
+    <input name="seriesId" value="1" />
+    <button type="submit">ReadSeries</button>
+</form>
+
+@if (Model.SeriesInformation != null)
+{
+    @Model.SeriesInformation.Title <br />
+    @Model.SeriesInformation.Description <br />
+}
