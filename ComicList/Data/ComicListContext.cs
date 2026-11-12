@@ -26,11 +26,11 @@ namespace ComicList.Data
                 entity.Property(u => u.UserName)
                     .HasColumnName("user_name");
 
-                entity.Property(u => u.Email)
-                    .HasColumnName("email");
-
                 entity.Property(u => u.PasswordHash)
                     .HasColumnName("password_hash");
+
+                entity.Property(u => u.Email)
+                    .HasColumnName("email");
             });
 
             modelBuilder.Entity<Series>(entity =>

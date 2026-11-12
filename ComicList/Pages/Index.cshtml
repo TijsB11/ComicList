@@ -5,9 +5,16 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
+    <h1 class="display-4">Log in</h1>
 
-    <b>Test</b>
+	<b>Klik hier om in te loggen</b>
+
+    <form method="get" asp-page-handler="LogIn">
+        <input type="hidden" name="handler" value="LogIn" />
+        <input name="userName" value="Tijs" />
+        <button type="submit">ReadSeries</button>
+    </form>
+    
 
 </div>
     

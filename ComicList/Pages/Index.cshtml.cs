@@ -14,5 +14,10 @@ namespace ComicList.Pages
         {
             _context = context;
         }
+
+        public IActionResult OnGetLogIn(string userName)
+        {
+            return RedirectToPage("/Series");
+        }
     }
 }

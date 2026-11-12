@@ -8,6 +8,7 @@ namespace ComicList.Pages
 {
     public class SeriesModel : PageModel
     {
+        private int UserInSessionId;
         private readonly ComicListContext _context;
 
         public SeriesModel(ComicListContext context)
@@ -16,10 +17,10 @@ namespace ComicList.Pages
         }
         public void OnGet()
         {
-
+            UserInSessionId = 1;
         }
 
-        public async Task OnPostAddSeriesAsync(string title, string description, string genre, DateTime publishDate, string cover)
+        public async Task OnPostMakeSeriesAsync(string title, string description, string genre, DateTime publishDate, string cover)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
             $"INSERT INTO series (title, description, genre, rating, publish_date, cover) VALUES ({title}, {description}, {genre}, 10, {publishDate}, {cover})"
