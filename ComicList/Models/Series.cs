@@ -9,8 +9,6 @@
         public int Rating;
         public DateTime PublishDate;
         public string Cover;
-        
-        //public List<Producer> Producers;
 
         public Series(int seriesId, string title, string description, string genre, DateTime publishDate, string cover)
         {
