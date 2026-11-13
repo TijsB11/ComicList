@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using ComicList.Data;
+using Presentation.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -1,4 +1,4 @@
-﻿namespace ComicList.Models
+﻿namespace Presentation.Models
 {
     public class Series
     {
@@ -7,10 +7,10 @@
         public string Description { get; set; } = "";
         public string Genre { get; set; } = "";
         public int Rating { get; set; }
-        public DateTime PublishDate { get; set; } = new DateTime(2000, 10, 10);
+        public DateOnly PublishDate { get; set; }
         public string Cover { get; set; } ="";
 
-        public Series(int seriesId, string title, string description, string genre, DateTime publishDate, string cover)
+        public Series(int seriesId, string title, string description, string genre, DateOnly publishDate, string cover)
         {
             this.SeriesId = seriesId;
             this.Title = title;

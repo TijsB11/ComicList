@@ -1,10 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using ComicList.Models;
-using ComicList.Data;
+using Presentation.Models;
+using Presentation.Data;
+using Logic.Models;
 
-namespace ComicList.Pages
+
+namespace Presentation.Pages
 {
     public class SeriesModel : PageModel
     {
@@ -20,7 +22,7 @@ namespace ComicList.Pages
             UserInSessionId = 1;
         }
 
-        public async Task OnPostMakeSeriesAsync(string title, string description, string genre, DateTime publishDate, string cover)
+        public async Task OnPostMakeSeriesAsync(string title, string description, string genre, DateOnly publishDate, string cover)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
             $"INSERT INTO series (title, description, genre, rating, publish_date, cover) VALUES ({title}, {description}, {genre}, 10, {publishDate}, {cover})"
@@ -38,7 +40,7 @@ namespace ComicList.Pages
         public async Task OnPostConnectSeriesToUser(int userId, int seriesId)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO user_series WHERE series_id ( ) VALUES ( )"
+            $"INSERT INTO user_series (user_id, series_id, last_read_at) VALUES ({userId}, {seriesId}, {DateOnly.FromDateTime(DateTime.Now)})"
             );
         }
 

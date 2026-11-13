@@ -1,10 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using ComicList.Models;
-using ComicList.Data;
+using Presentation.Models;
+using Presentation.Data;
 
-namespace ComicList.Pages
+namespace Presentation.Pages
 {
     public class IndexModel : PageModel
     {

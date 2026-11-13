@@ -1,7 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ComicList.Models;
+using Presentation.Models;
 
-namespace ComicList.Data
+namespace Presentation.Data
 {
     public class ComicListContext : DbContext
     {
@@ -57,6 +57,35 @@ namespace ComicList.Data
 
                 entity.Property(s => s.PublishDate)
                     .HasColumnName("publish_date");
+            });
+
+            modelBuilder.Entity<UserSeries>(entity =>
+            {
+                entity.ToTable("series");
+
+                entity.Property(us => us.UserSeriesId)
+                    .HasColumnName("users_series_id");
+
+                entity.Property(us => us.UserId)
+                    .HasColumnName("user_id");
+
+                entity.Property(us => us.SeriesId)
+                    .HasColumnName("series_id");
+
+                entity.Property(us => us.LastReadAt)
+                    .HasColumnName("last_read_at");
+
+                entity.Property(us => us.ChaptersRead)
+                    .HasColumnName("chatpers_read");
+
+                entity.Property(us => us.Website)
+                    .HasColumnName("website");
+
+                entity.Property(us => us.Notes)
+                    .HasColumnName("notes");
+
+                entity.Property(us => us.UserRating)
+                    .HasColumnName("user_rating");
             });
         }
     }
