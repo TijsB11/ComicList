@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="ComicList/Presentation.csproj" />
-  <Project Path="Data Acces Layer/Data Acces.csproj" Id="707c1284-fb3e-4b09-aa9e-88957c7c77be" />
+  <Project Path="Data Acces Layer/Data Access.csproj" Id="707c1284-fb3e-4b09-aa9e-88957c7c77be" />
   <Project Path="Logic/Logic.csproj" Id="26bd7276-f541-4a89-9859-2046e4ab0995" />
 </Solution>

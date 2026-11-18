@@ -37,12 +37,6 @@ namespace Presentation.Pages
             $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
         }
 
-        public async Task OnPostConnectSeriesToUser(int userId, int seriesId)
-        {
-            await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO user_series (user_id, series_id, last_read_at) VALUES ({userId}, {seriesId}, {DateOnly.FromDateTime(DateTime.Now)})"
-            );
-        }
 
         public List<Series> AllSeriesInformation;
 

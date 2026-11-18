@@ -1,9 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using Presentation.Data;
+using Data_Access.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddRazorPages();
 
 builder.Services.AddDbContext<ComicListContext>(options =>

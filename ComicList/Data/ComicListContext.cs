@@ -54,14 +54,11 @@ namespace Presentation.Data
 
                 entity.Property(s => s.Cover)
                     .HasColumnName("cover");
-
-                entity.Property(s => s.PublishDate)
-                    .HasColumnName("publish_date");
             });
 
             modelBuilder.Entity<UserSeries>(entity =>
             {
-                entity.ToTable("series");
+                entity.ToTable("users_series");
 
                 entity.Property(us => us.UserSeriesId)
                     .HasColumnName("users_series_id");

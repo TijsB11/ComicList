@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Logic.Services
+namespace Data_Acces.Services
 {
-    internal class SeriesService
+    internal class UserService
     {
 
     }
