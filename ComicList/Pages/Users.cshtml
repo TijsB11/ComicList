@@ -1,19 +1,21 @@
 ﻿@page
-@model Presentation.Pages.UserModel
+@model Presentation.Pages.UsersModel
 
 @{
     ViewData["Title"] = "Users";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-
+    
+    <h1>Add user</h1>
     <form method="post" asp-page-handler="AddUser">
-        <input name="userName" value="Tijs" />
+        <input name="username" value="Tijs" />
+        <input name="password" value="Tijs" />
         <input name="email" value="tijs@mail.com" />
         <button type="submit">AddUser</button>
     </form>
 
+    <h1>Get user by Id</h1>
     <form method="get" asp-page-handler="ReadUser">
         <input type="hidden" name="handler" value="ReadUser" />
         <input name="userId" value="1" />
@@ -22,7 +24,7 @@
 
     @if (Model.UserInformation != null)
     {
-        @Model.UserInformation.UserName
+        @Model.UserInformation.Username
         <br />
         @Model.UserInformation.Email
     }

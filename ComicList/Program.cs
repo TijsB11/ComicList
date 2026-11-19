@@ -1,9 +1,14 @@
-using Microsoft.EntityFrameworkCore;
 using Data_Access.Data;
+using Data_Access.Services;
+using Logic.Services;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
+
+builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<DalUserService>();
 
 builder.Services.AddDbContext<ComicListContext>(options =>
     options.UseNpgsql(

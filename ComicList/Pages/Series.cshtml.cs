@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Presentation.Models;
-using Presentation.Data;
+using Presentation.Entities;
+using Data_Access.Data;
 using Logic.Models;
 
 
@@ -20,8 +20,9 @@ namespace Presentation.Pages
         public void OnGet()
         {
             UserInSessionId = 1;
-        }
 
+        }
+        /*
         public async Task OnPostMakeSeriesAsync(string title, string description, string genre, DateOnly publishDate, string cover)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
@@ -40,6 +41,6 @@ namespace Presentation.Pages
 
         public List<Series> AllSeriesInformation;
 
-
+        */
     }
 }

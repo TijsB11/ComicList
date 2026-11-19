@@ -22,10 +22,10 @@
         <button type="submit">ReadSeries</button>
     </form>
 
-@if (Model.SeriesInformation != null)
+if (Model.SeriesInformation != null)
 {
-    @Model.SeriesInformation.Title <br />
-    @Model.SeriesInformation.Description <br />
+    Model.SeriesInformation.Title <br />
+    Model.SeriesInformation.Description <br />
 }
 
 <h2>Connect series to user</h2>

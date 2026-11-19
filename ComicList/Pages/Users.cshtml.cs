@@ -1,37 +1,36 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Presentation.Models;
-using Presentation.Data;
+
+using Data_Access.Entities;
+using Logic.Services;
+using Presentation.Entities;
 
 namespace Presentation.Pages
 {
-    public class UserModel : PageModel
+    public class UsersModel : PageModel
     {
-        private readonly ComicListContext _context;
 
-        public UserModel(ComicListContext context)
+        public DalUser? UserInformation { get; set; }
+
+        private readonly UserService _userService;
+
+        public UsersModel(UserService userService)
         {
-            _context = context;
+            _userService = userService;
         }
-
-        public User? UserInformation { get; set; }
 
         public void OnGet()
         {
-            Console.WriteLine($"Console test");
         }
 
-        public async Task OnPostAddUserAsync(string userName, string email)
+        public async Task OnPostAddUserAsync(string username, string password, string email)
         {
-            await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO users (user_name, password_hash, email) VALUES ({userName}, 'noPassword', {email})");
+            await _userService.PostUserAsync(username, password, email);
         }
-
         public async Task OnGetReadUserAsync(int userId)
         {
-            UserInformation = await _context.Users.FromSqlInterpolated(
-                $"SELECT * FROM users WHERE user_id = {userId}").FirstOrDefaultAsync();
+            UserInformation = await _userService.GetUserByIdAsync(userId);
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿namespace Logic.Models
 {
-    public class UserLogic
+    public class User
     {
 
     }

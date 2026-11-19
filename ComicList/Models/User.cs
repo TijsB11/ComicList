@@ -1,4 +1,4 @@
-﻿namespace Presentation.Models
+﻿namespace Presentation.Entities
 {
     public class User
     {
