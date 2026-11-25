@@ -17,7 +17,7 @@ namespace Data_Access.Services
         public async Task PostUser(string username, string password, string email)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO users (user_name, password_hash, email) VALUES ({username}, {password}, {email})");
+            $"INSERT INTO users (username, password_hash, email) VALUES ({username}, {password}, {email})");
         }
 
         public async Task<DalUser?> GetUserByIdAsync(int userId)
@@ -26,6 +26,18 @@ namespace Data_Access.Services
 
             UserInformation = await _context.Users.FromSqlInterpolated(
                 $"SELECT * FROM users WHERE user_id = {userId}").FirstOrDefaultAsync();
+
+            return UserInformation;
+        }
+
+        public async Task<DalUser?> GetUserByUsernameAsync(string username)
+        {
+            Console.WriteLine("8");
+            DalUser? UserInformation;
+
+            UserInformation = await _context.Users.FromSqlInterpolated(
+                $"SELECT * FROM users WHERE username = {username}").FirstOrDefaultAsync();
+            Console.WriteLine("9");
 
             return UserInformation;
         }

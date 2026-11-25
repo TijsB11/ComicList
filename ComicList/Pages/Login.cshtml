@@ -1,0 +1,27 @@
+﻿@page
+@model Presentation.Pages.LoginModel
+
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Log in</h1>
+
+    @if (!string.IsNullOrEmpty(Model.LoginError))
+    {
+        <p style="color:red">@Model.LoginError</p>
+    }
+
+    <form method="post" asp-page-handler="Login">
+        <b>username</b>
+        <input name="username" />
+        <br />
+
+        <b>password</b>
+        <input name="password" type="password" />
+        <br />
+
+        <button type="submit">Log in</button>
+    </form>
+</div>

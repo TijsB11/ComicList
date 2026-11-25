@@ -25,7 +25,7 @@ namespace Data_Access.Data
                     .HasColumnName("user_id");
 
                 entity.Property(u => u.Username)
-                    .HasColumnName("user_name");
+                    .HasColumnName("username");
 
                 entity.Property(u => u.Password)
                     .HasColumnName("password_hash");

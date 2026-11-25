@@ -27,5 +27,20 @@ namespace Logic.Services
 
             return dalUser;
         }
+
+        public async Task<DalUser?> LoginRequest(string username, string password)
+        {
+            DalUser dalUser = await _dalUserService.GetUserByUsernameAsync(username);
+
+            if (dalUser == null)
+            {
+                throw new ArgumentException("user not found");
+            }
+            if (dalUser.Password != password)
+            {
+                throw new ArgumentException("wrong password");
+            }
+            return dalUser;
+        }
     }
 }

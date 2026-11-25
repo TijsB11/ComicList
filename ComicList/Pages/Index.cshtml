@@ -1,25 +1,10 @@
 ﻿@page
 @model Presentation.Pages.IndexModel
 @{
-    ViewData["Title"] = "Users";
+    ViewData["Title"] = "Home";
 }
 
 <div class="text-center">
-    <h1 class="display-4">Log in</h1>
-
-	<b>Klik hier om in te loggen</b>
-
-    <form method="get" asp-page-handler="LogIn">
-        <input type="hidden" name="handler" value="LogIn" />
-        <b>username</b>
-        <input name="username" value="Tijs" />
-        <br />
-        <b>password</b>
-        <input name="password"/>
-        <button type="submit">Log in</button>
-    </form>
-    
+    <h1 class="display-4">Your Comics</h1>
 
 </div>
-    
-

@@ -11,9 +11,9 @@ namespace Presentation.Pages
         {
         }
 
-        public IActionResult OnGetLogIn(string userName)
+        public IActionResult OnGet()
         {
-            return RedirectToPage("/Series");
+            return RedirectToPage("/Login");
         }
     }
 }
