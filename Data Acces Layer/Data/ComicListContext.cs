@@ -33,8 +33,7 @@ namespace Data_Access.Data
                 entity.Property(u => u.Email)
                     .HasColumnName("email");
             });
-            /*
-           modelBuilder.Entity<Series>(entity =>
+           modelBuilder.Entity<DalSeries>(entity =>
            {
                entity.ToTable("series");
 
@@ -62,7 +61,7 @@ namespace Data_Access.Data
                entity.ToTable("users_series");
 
                entity.Property(us => us.UserSeriesId)
-                   .HasColumnName("users_series_id");
+                   .HasColumnName("user_series_id");
 
                entity.Property(us => us.UserId)
                    .HasColumnName("user_id");
@@ -85,7 +84,6 @@ namespace Data_Access.Data
                entity.Property(us => us.UserRating)
                    .HasColumnName("user_rating");
            });
-           */
         }
     }
 }

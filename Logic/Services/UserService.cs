@@ -23,14 +23,14 @@ namespace Logic.Services
 
         public async Task<DalUser?> GetUserByIdAsync(int id)
         {
-            DalUser dalUser = await _dalUserService.GetUserByIdAsync(id);
+            DalUser? dalUser = await _dalUserService.GetUserByIdAsync(id);
 
             return dalUser;
         }
 
         public async Task<DalUser?> LoginRequest(string username, string password)
         {
-            DalUser dalUser = await _dalUserService.GetUserByUsernameAsync(username);
+            DalUser? dalUser = await _dalUserService.GetUserByUsernameAsync(username);
 
             if (dalUser == null)
             {

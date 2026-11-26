@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+using Data_Access.Services;
+using Data_Access.Entities;
+using Logic.Models;
+
+
+namespace Logic.Services
+{
+    public class SeriesService
+    {
+        private readonly DalSeriesService _dalSeriesService;
+        public SeriesService(DalSeriesService dalSeriesService)
+        {
+            _dalSeriesService = dalSeriesService;
+        }
+
+        public async Task MakeNewSeriesAsync(string title)
+        {
+            _dalSeriesService.PostSeries(title);
+        }
+        /*
+        public async Task<List<DalSeries?>> GetAllSeriesByUserIdAsync(int userId)
+        {
+            //Maak lijst aan van series ids
+            List<int> seriesId = 
+            //Lijst maken van alle series en opsturen
+        }
+        */
+    }
+}

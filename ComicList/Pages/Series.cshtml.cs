@@ -1,35 +1,38 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+
+using Data_Access.Entities;
+using Logic.Services;
 using Presentation.Entities;
-using Data_Access.Data;
-using Logic.Models;
 
 
 namespace Presentation.Pages
 {
     public class SeriesModel : PageModel
     {
+        public string postError;
         private int UserInSessionId;
-        private readonly ComicListContext _context;
 
-        public SeriesModel(ComicListContext context)
+        private readonly SeriesService _seriesService;
+
+        public SeriesModel(SeriesService seriesService)
         {
-            _context = context;
+            _seriesService = seriesService;
         }
         public void OnGet()
         {
             UserInSessionId = 1;
+        }
 
+        public async Task OnPostMakeSeriesAsync(string title)
+        {
+            await _seriesService.MakeNewSeriesAsync(title);
+        }
+        public async Task OnPostEditSeriesAsync(int seriesId, string? title, string? description, string? genre, DateOnly? publishDate, string? cover)
+        {
         }
         /*
-        public async Task OnPostMakeSeriesAsync(string title, string description, string genre, DateOnly publishDate, string cover)
-        {
-            await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO series (title, description, genre, rating, publish_date, cover) VALUES ({title}, {description}, {genre}, 10, {publishDate}, {cover})"
-            );
-        }
-
         public Series? SeriesInformation;
 
         public async Task OnGetReadSeriesAsync(int seriesId)

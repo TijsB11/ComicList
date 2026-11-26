@@ -11,6 +11,8 @@ builder.Services.AddRazorPages();
 
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<DalUserService>();
+builder.Services.AddScoped<SeriesService>();
+builder.Services.AddScoped<DalSeriesService>();
 
 builder.Services.AddDbContext<ComicListContext>(options =>
     options.UseNpgsql(

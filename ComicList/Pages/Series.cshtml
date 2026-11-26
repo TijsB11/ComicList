@@ -4,22 +4,29 @@
 @{
     ViewData["Title"] = "Series";
 }
-
 <h2>Create new series</h2>
-    <form method="post" asp-page-handler="MakeSeries">
+<form method="post" asp-page-handler="MakeSeries">
+    <input name="title" />
+    <button type="submit">Create new series</button>
+</form>
+
+
+<h2>Edit series</h2>
+    <form method="post" asp-page-handler="EditSeries">
+        <input name="seriesId" />
         <input name="title" />
         <input name="description" />
         <input name="genre" />
         <input name="publishDate" type ="date" />
         <input name="cover" />
-        <button type="submit">MakeSeries</button>
+        <button type="submit">Edit series</button>
     </form>
 
 <h2>Retrieve series by Id</h2>
     <form method="get" asp-page-handler="ReadSeries">
         <input type="hidden" name="handler" value="ReadSeries" />
         <input name="seriesId" value="1" />
-        <button type="submit">ReadSeries</button>
+        <button type="submit">Read series</button>
     </form>
 
 if (Model.SeriesInformation != null)

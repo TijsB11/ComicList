@@ -13,7 +13,6 @@ namespace Presentation.Pages
         private readonly UserService _userService;
 
         public string? LoginError;
-        private readonly ILogger<LoginModel> _logger;
 
         public LoginModel(UserService userService)
         {

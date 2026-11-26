@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Logic.Models
 {
-    internal class Series
+    public class Series
     {
     }
 }
