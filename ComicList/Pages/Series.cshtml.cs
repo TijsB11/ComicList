@@ -29,8 +29,9 @@ namespace Presentation.Pages
         {
             await _seriesService.MakeNewSeriesAsync(title);
         }
-        public async Task OnPostEditSeriesAsync(int seriesId, string? title, string? description, string? genre, DateOnly? publishDate, string? cover)
+        public async Task OnPostEditSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover)
         {
+            await _seriesService.EditSeriesAsync(seriesId, title, description, genre, cover);
         }
         /*
         public Series? SeriesInformation;

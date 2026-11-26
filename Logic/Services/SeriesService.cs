@@ -21,6 +21,11 @@ namespace Logic.Services
         {
             _dalSeriesService.PostSeries(title);
         }
+
+        public async Task EditSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover)
+        {
+            await _dalSeriesService.UpdateSeries(seriesId, title, description, genre, cover);
+        }
         /*
         public async Task<List<DalSeries?>> GetAllSeriesByUserIdAsync(int userId)
         {
