@@ -11,8 +11,8 @@ namespace Presentation.Pages
 {
     public class SeriesModel : PageModel
     {
-        public string postError;
-        private int UserInSessionId;
+        public string error = "geen error";
+        private int UserInSessionId = 1;
 
         private readonly SeriesService _seriesService;
 
@@ -22,7 +22,6 @@ namespace Presentation.Pages
         }
         public void OnGet()
         {
-            UserInSessionId = 1;
         }
 
         public async Task OnPostMakeSeriesAsync(string title)
@@ -33,6 +32,19 @@ namespace Presentation.Pages
         {
             await _seriesService.EditSeriesAsync(seriesId, title, description, genre, cover);
         }
+
+        public async Task OnPostFollowSeries(int seriesId)
+        {
+            try
+            {
+                await _seriesService.ConnectSeriesToUserAsync(UserInSessionId,  seriesId);
+            }
+            catch(Exception ex)
+            {
+                error = ex.Message;
+            }
+        }
+
         /*
         public Series? SeriesInformation;
 

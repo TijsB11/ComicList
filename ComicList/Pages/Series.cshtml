@@ -4,6 +4,9 @@
 @{
     ViewData["Title"] = "Series";
 }
+
+<b>@Model.error</b>
+
 <h2>Create new series</h2>
 <form method="post" asp-page-handler="MakeSeries">
     <input name="title" />
@@ -35,9 +38,7 @@ if (Model.SeriesInformation != null)
 }
 
 <h2>Connect series to user</h2>
-    <form method="post" asp-page-handler="ConnectSeriesToUser">
-    <input type="hidden" name="handler" value="ConnectSeriesToUser" />
-    <input name="userId" value="1" />
+    <form method="post" asp-page-handler="FollowSeries">
     <input name="seriesId" value="1" />
     <button type="submit">ConnectSeriesToUser</button>
     </form>

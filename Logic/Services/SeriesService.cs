@@ -19,12 +19,35 @@ namespace Logic.Services
 
         public async Task MakeNewSeriesAsync(string title)
         {
-            _dalSeriesService.PostSeries(title);
+            await _dalSeriesService.PostSeries(title);
         }
 
         public async Task EditSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover)
         {
             await _dalSeriesService.UpdateSeries(seriesId, title, description, genre, cover);
+        }
+
+        public async Task ConnectSeriesToUserAsync(int userId, int seriesId)
+        {
+            List<UserSeries> dalseries = await _dalSeriesService.GetSeriesByUserIdAsync(userId);
+
+            bool alreadyConnected = false;
+
+            foreach (UserSeries series in dalseries)
+            {
+                if (series.SeriesId == seriesId)
+                {
+                    alreadyConnected = true;
+                    break;
+                }
+            }
+
+            if (alreadyConnected)
+            {
+                throw new Exception("already connected");
+            }
+
+            await _dalSeriesService.PostUserSeries(userId, seriesId);
         }
         /*
         public async Task<List<DalSeries?>> GetAllSeriesByUserIdAsync(int userId)

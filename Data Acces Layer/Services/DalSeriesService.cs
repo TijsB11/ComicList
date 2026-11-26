@@ -27,12 +27,18 @@ namespace Data_Access.Services
             $"UPDATE series SET title = {title}, description = {description}, genre = {genre}, cover = {cover} WHERE series_id = {seriesId}"
             );
         }
-        /*
-        public async Task<DalSeries?> GetSeriesIdByUserIdAsync(int userId)
+        public async Task<List<UserSeries>> GetSeriesByUserIdAsync(int userId)
         {
-            List<int> seriesId = await _context.Series.FromSqlInterpolated(
-            $"SELECT series_id FROM users_series WHERE user_id = {userId}").ToListAsync();
+            List<UserSeries> seriesId = await _context.UserSeries.FromSqlInterpolated(
+            $"SELECT * FROM users_series WHERE user_id = {userId}").ToListAsync();
             return seriesId;
-        }*/
+        }
+
+        public async Task PostUserSeries(int userId, int seriesId)
+        {
+            await _context.Database.ExecuteSqlInterpolatedAsync(
+            $"INSERT INTO users_series (user_id, series_id) VALUES ({userId}, {seriesId})"
+            );
+        }
     }
 }

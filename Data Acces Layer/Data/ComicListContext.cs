@@ -12,6 +12,8 @@ namespace Data_Access.Data
         }
 
         public DbSet<DalUser> Users { get; set; }
+        public DbSet<DalSeries> Series { get; set; }
+        public DbSet<UserSeries> UserSeries { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -73,7 +75,7 @@ namespace Data_Access.Data
                    .HasColumnName("last_read_at");
 
                entity.Property(us => us.ChaptersRead)
-                   .HasColumnName("chatpers_read");
+                   .HasColumnName("chapters_read");
 
                entity.Property(us => us.Website)
                    .HasColumnName("website");
