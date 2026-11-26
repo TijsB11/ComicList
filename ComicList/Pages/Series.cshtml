@@ -24,19 +24,6 @@
         <button type="submit">Edit series</button>
     </form>
 
-<h2>Retrieve series by Id</h2>
-    <form method="get" asp-page-handler="ReadSeries">
-        <input type="hidden" name="handler" value="ReadSeries" />
-        <input name="seriesId" value="1" />
-        <button type="submit">Read series</button>
-    </form>
-
-if (Model.SeriesInformation != null)
-{
-    Model.SeriesInformation.Title <br />
-    Model.SeriesInformation.Description <br />
-}
-
 <h2>Connect series to user</h2>
     <form method="post" asp-page-handler="FollowSeries">
     <input name="seriesId" value="1" />

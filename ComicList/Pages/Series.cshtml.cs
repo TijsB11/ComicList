@@ -44,19 +44,5 @@ namespace Presentation.Pages
                 error = ex.Message;
             }
         }
-
-        /*
-        public Series? SeriesInformation;
-
-        public async Task OnGetReadSeriesAsync(int seriesId)
-        {
-            SeriesInformation = await _context.Series.FromSqlInterpolated(
-            $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
-        }
-
-
-        public List<Series> AllSeriesInformation;
-
-        */
     }
 }

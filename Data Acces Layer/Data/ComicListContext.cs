@@ -11,8 +11,8 @@ namespace Data_Access.Data
         {
         }
 
-        public DbSet<DalUser> Users { get; set; }
-        public DbSet<DalSeries> Series { get; set; }
+        public DbSet<DalUser> DalUsers { get; set; }
+        public DbSet<DalSeries> DalSeries { get; set; }
         public DbSet<UserSeries> UserSeries { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)

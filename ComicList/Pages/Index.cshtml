@@ -5,6 +5,22 @@
 }
 
 <div class="text-center">
-    <h1 class="display-4">Your Comics</h1>
 
+    <h1 class="display-4">Your Comics</h1>
+    @if (Model.series != null)
+    {
+        if (Model.series.Count == 0)
+        {
+            <b>nog geen comics</b>
+        }
+        else
+        {
+            foreach (Logic.Models.Series series in Model.series)
+            {
+                <b>@series.SeriesId</b> <br />
+                <b>@series.Title</b> <br />
+                <br />
+            }
+        }
+    }
 </div>

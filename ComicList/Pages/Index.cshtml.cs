@@ -10,23 +10,20 @@ namespace Presentation.Pages
     public class IndexModel : PageModel
     {
         private int UserInSessionId;
-        public List<DalSeries?> series;
-        public IndexModel()
+        public List<Logic.Models.Series> series = new();
+
+        private readonly SeriesService _seriesService;
+        public IndexModel(SeriesService seriesService)
         {
+            _seriesService = seriesService;
         }
 
-        public void OnGet()
+        public async Task OnGetAsync()
         {
+            Console.WriteLine("onget aangeroepen");
             UserInSessionId = 1;
-            //GetAllSeriesFromUserAsync(UserInSessionId);
+            series = await _seriesService.GetAllSeriesByUserIdAsync(UserInSessionId);
         }
-        /*
-        private async void GetAllSeriesFromUserAsync(int userId)
-        {
-            SeriesService seriesService = new SeriesService();
-            series = await seriesService.GetAllSeriesByUserIdAsync(userId);
-        }
-        */
     }
 }
  

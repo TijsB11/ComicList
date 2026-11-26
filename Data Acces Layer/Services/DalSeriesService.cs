@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace Data_Access.Services
 {
@@ -27,18 +28,29 @@ namespace Data_Access.Services
             $"UPDATE series SET title = {title}, description = {description}, genre = {genre}, cover = {cover} WHERE series_id = {seriesId}"
             );
         }
-        public async Task<List<UserSeries>> GetSeriesByUserIdAsync(int userId)
-        {
-            List<UserSeries> seriesId = await _context.UserSeries.FromSqlInterpolated(
-            $"SELECT * FROM users_series WHERE user_id = {userId}").ToListAsync();
-            return seriesId;
-        }
-
         public async Task PostUserSeries(int userId, int seriesId)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
             $"INSERT INTO users_series (user_id, series_id) VALUES ({userId}, {seriesId})"
             );
+        }
+
+        public async Task<List<UserSeries>> GetUserSeriesByUserIdAsync(int userId)
+        {
+            Console.WriteLine("GetUserSeriesByUserIdAsync aangeroepen");
+            List<UserSeries> userSeries = await _context.UserSeries.FromSqlInterpolated(
+            $"SELECT * FROM users_series WHERE user_id = {userId}").ToListAsync();
+            return userSeries;
+        }
+
+        
+
+        public async Task<List<DalSeries>> GetMultipleSeriesByIdAsync(List<int> serieIds)
+        {
+            Console.WriteLine("GetMultipleSeriesByIdAsync aangeroepen");
+            List<DalSeries> dalSeries = await _context.DalSeries.FromSqlInterpolated(
+            $"SELECT * FROM series WHERE series_id = ANY ({serieIds.ToArray()})").ToListAsync();
+            return dalSeries;
         }
     }
 }

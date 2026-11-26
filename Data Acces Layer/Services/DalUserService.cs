@@ -24,7 +24,7 @@ namespace Data_Access.Services
         {
             DalUser? UserInformation;
 
-            UserInformation = await _context.Users.FromSqlInterpolated(
+            UserInformation = await _context.DalUsers.FromSqlInterpolated(
                 $"SELECT * FROM users WHERE user_id = {userId}").FirstOrDefaultAsync();
 
             return UserInformation;
@@ -35,7 +35,7 @@ namespace Data_Access.Services
             Console.WriteLine("8");
             DalUser? UserInformation;
 
-            UserInformation = await _context.Users.FromSqlInterpolated(
+            UserInformation = await _context.DalUsers.FromSqlInterpolated(
                 $"SELECT * FROM users WHERE username = {username}").FirstOrDefaultAsync();
             Console.WriteLine("9");
 

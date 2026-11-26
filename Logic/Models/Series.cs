@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Data_Access.Entities;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,5 +7,32 @@ namespace Logic.Models
 {
     public class Series
     {
+        public int SeriesId { get; set; }
+        public string Title { get; set; }
+        public string? Description { get; set; }
+        public string? Genre { get; set; }
+        public int? Rating { get; set; }
+        public string? Cover { get; set; }
+        public DateTime? LastReadAt { get; set; }
+        public int? ChaptersRead { get; set; }
+        public string? Website { get; set; }
+        public string? Notes { get; set; }
+        public int? UserRating { get; set; }
+
+
+        public Series(int seriesId, string title, string? description, string? genre, int? rating, string? cover, DateTime? lastReadAt, int? chaptersRead, string? website, string? notes, int? userRating)
+        {
+            this.SeriesId = seriesId;
+            this.Title = title;
+            this.Description = description;
+            this.Genre = genre;
+            this.Rating = rating;
+            this.Cover = cover;
+            this.LastReadAt = lastReadAt;
+            this.ChaptersRead = chaptersRead;
+            this.Website = website;
+            this.Notes = notes;
+            this.UserRating = userRating;
+        }
     }
 }
