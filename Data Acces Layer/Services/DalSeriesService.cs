@@ -19,38 +19,39 @@ namespace Data_Access.Services
         public async Task PostSeries(string title)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO series (title) VALUES ({title})"
-            );
+            $"INSERT INTO series (title) VALUES ({title})");
         }
+
         public async Task UpdateSeries(int seriesId, string? title, string? description, string? genre, string? cover)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"UPDATE series SET title = {title}, description = {description}, genre = {genre}, cover = {cover} WHERE series_id = {seriesId}"
-            );
+            $"UPDATE series SET title = {title}, description = {description}, genre = {genre}, cover = {cover} WHERE series_id = {seriesId}");
         }
+
         public async Task PostUserSeries(int userId, int seriesId)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO users_series (user_id, series_id) VALUES ({userId}, {seriesId})"
-            );
+            $"INSERT INTO users_series (user_id, series_id) VALUES ({userId}, {seriesId})");
         }
 
         public async Task<List<UserSeries>> GetUserSeriesByUserIdAsync(int userId)
         {
-            Console.WriteLine("GetUserSeriesByUserIdAsync aangeroepen");
             List<UserSeries> userSeries = await _context.UserSeries.FromSqlInterpolated(
             $"SELECT * FROM users_series WHERE user_id = {userId}").ToListAsync();
             return userSeries;
         }
 
-        
-
         public async Task<List<DalSeries>> GetMultipleSeriesByIdAsync(List<int> serieIds)
         {
-            Console.WriteLine("GetMultipleSeriesByIdAsync aangeroepen");
             List<DalSeries> dalSeries = await _context.DalSeries.FromSqlInterpolated(
             $"SELECT * FROM series WHERE series_id = ANY ({serieIds.ToArray()})").ToListAsync();
             return dalSeries;
+        }
+
+        public async Task UpdateChaptersRead(int userId, int seriesId, int chaptersRead)
+        {
+            await _context.Database.ExecuteSqlInterpolatedAsync(
+            $"UPDATE users_series SET chapters_read = {chaptersRead} WHERE user_id = {userId} AND series_id = {seriesId};" );
         }
     }
 }

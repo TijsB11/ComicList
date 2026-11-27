@@ -54,17 +54,12 @@ namespace Logic.Services
         
         public async Task<List<Series>> GetAllSeriesByUserIdAsync(int userId)
         {
-            Console.WriteLine("GetAllSeriesByUserIdAsync aangeroepen");
             List<UserSeries> userSeries = await _dalSeriesService.GetUserSeriesByUserIdAsync(userId);
-            Console.WriteLine("UserSeries opgehaald");
 
             if (userSeries.Count == 0)
             {
-                Console.WriteLine("Lege lijst terug");
                 return new List<Series>();
             }
-
-            Console.WriteLine("geen lege lijst");
 
             List<int> seriesIds = new List<int>();
 
@@ -73,11 +68,7 @@ namespace Logic.Services
                 seriesIds.Add(us.SeriesId);
             }
 
-            Console.WriteLine("SerieIds in een lijst gezet");
-
             List<DalSeries> dalSeries = await _dalSeriesService.GetMultipleSeriesByIdAsync(seriesIds);
-
-            Console.WriteLine($"{dalSeries.Count} DalSeries opgehaalt");
 
             List<Series> series = new List<Series>();
 
@@ -86,18 +77,18 @@ namespace Logic.Services
 
             int i = 0;
 
-            Console.WriteLine($"Aantal DalSeries: {dalSeries.Count}");
-            Console.WriteLine($"Aantal UserSeries: {userSeries.Count}");
-
             foreach (DalSeries ds in dalSeries)
             {
                 UserSeries us = userSeries[i];
                 series.Add(new Series(ds.SeriesId, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover, us.LastReadAt, us.ChaptersRead, us.Website, us.Notes, us.UserRating));
                 i++;
             }
-            Console.WriteLine($"Aantal comics in series: {series.Count}");
-            Console.WriteLine("Einde GetAllSeriesByUserId");
             return series;
+        }
+
+        public async Task UpdateChaptersRead(int userId, int seriesId, int chaptersRead)
+        {
+            _dalSeriesService.UpdateChaptersRead(userId, seriesId, chaptersRead);
         }
     }
 }

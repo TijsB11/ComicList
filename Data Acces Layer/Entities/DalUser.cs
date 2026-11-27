@@ -15,8 +15,6 @@ namespace Data_Access.Entities
         public string Username { get; set; }
         public string Password { get; set; }
         public string Email { get; set; }
-       
-        private readonly ComicListContext _context;
         public DalUser(int userId, string username, string password, string email)
         {
             this.UserId = userId;

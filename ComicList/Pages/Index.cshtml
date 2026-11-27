@@ -7,19 +7,32 @@
 <div class="text-center">
 
     <h1 class="display-4">Your Comics</h1>
-    @if (Model.series != null)
+    @if (Model.Series != null)
     {
-        if (Model.series.Count == 0)
+        if (Model.Series.Count == 0)
         {
-            <b>nog geen comics</b>
+            <b>No comics yet</b>
         }
         else
         {
-            foreach (Logic.Models.Series series in Model.series)
+            foreach (Logic.Models.Series series in Model.Series)
             {
                 <b>@series.SeriesId</b> <br />
-                <b>@series.Title</b> <br />
-                <br />
+
+				<a asp-page="/SeriesPage"
+				   asp-route-id="@series.SeriesId">
+					@series.Title
+				</a>
+                    <br />
+                        <form method="post" asp-page-handler="UpdateChaptersRead">
+                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+
+                            <input type="number"
+                                   name="chaptersRead"
+                                   value="@series.ChaptersRead"
+                                   onchange="this.form.submit()" />
+                        </form>
+                    <br />
             }
         }
     }

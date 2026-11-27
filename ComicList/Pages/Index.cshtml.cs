@@ -9,8 +9,8 @@ namespace Presentation.Pages
 {
     public class IndexModel : PageModel
     {
-        private int UserInSessionId;
-        public List<Logic.Models.Series> series = new();
+        private int UserInSessionId = 1;
+        public List<Logic.Models.Series> Series = new();
 
         private readonly SeriesService _seriesService;
         public IndexModel(SeriesService seriesService)
@@ -20,9 +20,18 @@ namespace Presentation.Pages
 
         public async Task OnGetAsync()
         {
-            Console.WriteLine("onget aangeroepen");
-            UserInSessionId = 1;
-            series = await _seriesService.GetAllSeriesByUserIdAsync(UserInSessionId);
+            await LoadSeries();
+        }
+
+        public async Task LoadSeries()
+        {
+            Series = await _seriesService.GetAllSeriesByUserIdAsync(UserInSessionId);
+        }
+
+        public async Task<IActionResult> OnPostUpdateChaptersRead(int seriesId, int chaptersRead)
+        {
+            await _seriesService.UpdateChaptersRead(UserInSessionId, seriesId, chaptersRead);
+            return RedirectToPage();
         }
     }
 }
