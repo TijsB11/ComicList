@@ -33,6 +33,20 @@ namespace Presentation.Pages
             await _seriesService.UpdateChaptersRead(UserInSessionId, seriesId, chaptersRead);
             return RedirectToPage();
         }
+
+        public async Task<IActionResult> OnPostChaptersReadPlusOne(int seriesId, int chaptersRead)
+        {
+            chaptersRead++;
+            await _seriesService.UpdateChaptersRead(UserInSessionId, seriesId, chaptersRead);
+            return RedirectToPage();
+        }
+
+        public async Task<IActionResult> OnPostChaptersReadMinusOne(int seriesId, int chaptersRead)
+        {
+            chaptersRead--;
+            await _seriesService.UpdateChaptersRead(UserInSessionId, seriesId, chaptersRead);
+            return RedirectToPage();
+        }
     }
 }
  

@@ -49,8 +49,6 @@ namespace Logic.Services
 
             await _dalSeriesService.PostUserSeries(userId, seriesId);
         }
-
-        List<Series> Series;
         
         public async Task<List<Series>> GetAllSeriesByUserIdAsync(int userId)
         {
@@ -88,7 +86,7 @@ namespace Logic.Services
 
         public async Task UpdateChaptersRead(int userId, int seriesId, int chaptersRead)
         {
-            _dalSeriesService.UpdateChaptersRead(userId, seriesId, chaptersRead);
+            await _dalSeriesService.UpdateChaptersRead(userId, seriesId, chaptersRead);
         }
     }
 }

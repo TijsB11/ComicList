@@ -51,7 +51,7 @@ namespace Data_Access.Services
         public async Task UpdateChaptersRead(int userId, int seriesId, int chaptersRead)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"UPDATE users_series SET chapters_read = {chaptersRead} WHERE user_id = {userId} AND series_id = {seriesId};" );
+            $"UPDATE users_series SET chapters_read = {chaptersRead}, last_read_at = {DateTime.UtcNow} WHERE user_id = {userId} AND series_id = {seriesId};" );
         }
     }
 }

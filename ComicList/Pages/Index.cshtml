@@ -17,22 +17,35 @@
         {
             foreach (Logic.Models.Series series in Model.Series)
             {
-                <b>@series.SeriesId</b> <br />
-
 				<a asp-page="/SeriesPage"
 				   asp-route-id="@series.SeriesId">
 					@series.Title
 				</a>
-                    <br />
-                        <form method="post" asp-page-handler="UpdateChaptersRead">
-                            <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                <br />
+                    <form method="post" asp-page-handler="UpdateChaptersRead">
+                        <input type="hidden" name="seriesId" value="@series.SeriesId" />
 
-                            <input type="number"
-                                   name="chaptersRead"
-                                   value="@series.ChaptersRead"
-                                   onchange="this.form.submit()" />
-                        </form>
-                    <br />
+                        <input type="number"
+                            name="chaptersRead"
+                            value="@series.ChaptersRead"
+                            onchange="this.form.submit()" />
+                    </form>
+
+                    <form method="post" asp-page-handler="ChaptersReadPlusOne">
+                        <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                        <input type="hidden" name="chaptersRead" value="@series.ChaptersRead" />
+
+                        <button type="submit">+1</button>
+                    </form>
+
+                    <form method="post" asp-page-handler="ChaptersReadMinusOne">
+                        <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                        <input type="hidden" name="chaptersRead" value="@series.ChaptersRead" />
+
+                        <button type="submit">-1</button>
+                    </form>
+                <b>@series.LastReadAt?.ToLocalTime().ToString("dd-MM-yyyy HH:mm")</b>
+                <br /> <br />
             }
         }
     }
