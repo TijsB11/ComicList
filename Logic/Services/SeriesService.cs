@@ -83,7 +83,7 @@ namespace Logic.Services
             }
             return series;
         }
-        // 
+
         public async Task UpdateChaptersReadAsync(int userId, int seriesId, int chaptersRead)
         {
             await _dalSeriesService.UpdateChaptersReadAsync(userId, seriesId, chaptersRead);

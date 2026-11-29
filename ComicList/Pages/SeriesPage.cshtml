@@ -1,5 +1,58 @@
 ﻿@page
 @model Presentation.Pages.SeriesPageModel
 @{
-    ViewData["Title"] = "@series.Titel";
+    if (Model.series == null)
+    {
+        ViewData["Title"] = "Series Not Found";
+    }
+    else
+    {
+        ViewData["Title"] = Model.series.Title;
+    }
+}
+@if (Model.series == null)
+{
+    <h1>Series Not Found</h1>
+}
+else
+{
+    if (Model.series.Connected == true)
+    {
+        <b>Will be the cover: @Model.series.Cover</b>
+
+        <form method="post" asp-page-handler="UnfollowSeries">
+            <input type="hidden" name="seriesId" value="@Model.series.SeriesId" />
+            <button type="submit">Unfollow</button>
+        </form>
+
+		<h1>@Model.series.Title</h1>
+
+        if (Model.series.Genre == null)
+        {
+            <b>Genre: @Model.series.Genre</b> <br />
+        }
+        else
+        {
+            <b>Nog geen genre toegevoegd.</b> <br />
+        }
+		
+        <b>Description: <br />
+			@Model.series.Description</b> <br />
+        <b>Read on @Model.series.Website</b> <br />
+        <b>Last read: @Model.series.LastReadAt</b> <br />
+		<b>Chapter: @Model.series.ChaptersRead</b> <br />
+        <b>Overall rating: @Model.series.Rating</b> <br />
+        <b>Your rating: @Model.series.UserRating</b> <br />
+        <b>Your Notes: <br />
+            @Model.series.Notes </b>
+    }
+    else
+    {
+        <form method="post" asp-page-handler="FollowSeries">
+            <input type ="hidden" name="seriesId" value="@Model.series.SeriesId" />
+            <button type="submit">Follow</button>
+        </form>
+
+        <h1>@Model.series.Title</h1>
+    }
 }

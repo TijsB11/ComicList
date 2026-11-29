@@ -20,7 +20,6 @@ namespace Logic.Models
         public string? Notes { get; set; }
         public int? UserRating { get; set; }
 
-
         public Series(int seriesId, bool connected, string title, string? description, string? genre, int? rating, string? cover, DateTime? lastReadAt, int? chaptersRead, string? website, string? notes, int? userRating)
         {
             this.SeriesId = seriesId;

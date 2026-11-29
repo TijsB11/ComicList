@@ -18,10 +18,13 @@ namespace Presentation.Pages
         public Series? series;
         public string? errorMessage;
 
-        public async Task OnGet(int seriesId)
+        public async Task<IActionResult> OnGet(int seriesId)
         {
+            Console.WriteLine("onget aangeroepen");
             userId = 1;
             await GetSeriesInformation(seriesId);
+
+            return Page();
         }
 
         public async Task GetSeriesInformation(int seriesId)
