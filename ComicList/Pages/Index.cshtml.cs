@@ -3,7 +3,6 @@ using Logic.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Presentation.Entities;
 
 namespace Presentation.Pages
 {

@@ -6,7 +6,6 @@ using Data_Access.Services;
 using Data_Access.Entities;
 using Logic.Models;
 
-
 namespace Logic.Services
 {
     public class SeriesService
@@ -19,12 +18,12 @@ namespace Logic.Services
 
         public async Task MakeNewSeriesAsync(string title)
         {
-            await _dalSeriesService.PostSeries(title);
+            await _dalSeriesService.PostSeriesAsync(title);
         }
 
         public async Task EditSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover)
         {
-            await _dalSeriesService.UpdateSeries(seriesId, title, description, genre, cover);
+            await _dalSeriesService.UpdateSeriesAsync(seriesId, title, description, genre, cover);
         }
 
         public async Task ConnectSeriesToUserAsync(int userId, int seriesId)
@@ -47,9 +46,14 @@ namespace Logic.Services
                 throw new Exception("already connected");
             }
 
-            await _dalSeriesService.PostUserSeries(userId, seriesId);
+            await _dalSeriesService.PostUserSeriesAsync(userId, seriesId);
         }
-        
+
+        public async Task DisconnectSeriesToUserAsync(int userId, int seriesId)
+        {
+            await _dalSeriesService.DeleteUserSeriesByIds(userId, seriesId);
+        }
+
         public async Task<List<Series>> GetAllSeriesByUserIdAsync(int userId)
         {
             List<UserSeries> userSeries = await _dalSeriesService.GetUserSeriesByUserIdAsync(userId);
@@ -89,7 +93,6 @@ namespace Logic.Services
             await _dalSeriesService.UpdateChaptersReadAsync(userId, seriesId, chaptersRead);
         }
 
-        // SeriesPage
         public async Task<Series> GetSeriesPageInformationAsync(int userId, int seriesId)
         {
             DalSeries? ds = await _dalSeriesService.GetSeriesByIdAsync(seriesId);

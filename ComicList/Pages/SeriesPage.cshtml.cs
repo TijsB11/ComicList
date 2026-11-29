@@ -14,16 +14,13 @@ namespace Presentation.Pages
             _seriesService = seriesService;
         }
         
-        public int userId;
+        public int userId = 1;
         public Series? series;
         public string? errorMessage;
 
         public async Task<IActionResult> OnGet(int seriesId)
         {
-            Console.WriteLine("onget aangeroepen");
-            userId = 1;
             await GetSeriesInformation(seriesId);
-
             return Page();
         }
 
@@ -37,6 +34,18 @@ namespace Presentation.Pages
             {
                 errorMessage = ex.Message;
             }
+        }
+
+        public async Task<IActionResult> OnPostFollowSeries(int seriesId)
+        {
+            await _seriesService.ConnectSeriesToUserAsync(userId, seriesId);
+            return RedirectToPage("/SeriesPage", new { seriesId = seriesId });
+        }
+
+        public async Task<IActionResult> OnPostUnfollowSeries(int seriesId)
+        {
+            await _seriesService.DisconnectSeriesToUserAsync(userId, seriesId);
+            return RedirectToPage("/SeriesPage", new { seriesId = seriesId });
         }
     }
 }

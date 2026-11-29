@@ -16,22 +16,31 @@ namespace Data_Access.Services
             _context = context;
         }
 
-        public async Task PostSeries(string title)
+        public async Task PostSeriesAsync(string title)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
             $"INSERT INTO series (title) VALUES ({title})");
         }
 
-        public async Task UpdateSeries(int seriesId, string? title, string? description, string? genre, string? cover)
+        public async Task UpdateSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
             $"UPDATE series SET title = {title}, description = {description}, genre = {genre}, cover = {cover} WHERE series_id = {seriesId}");
         }
 
-        public async Task PostUserSeries(int userId, int seriesId)
+        public async Task PostUserSeriesAsync(int userId, int seriesId)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO users_series (user_id, series_id) VALUES ({userId}, {seriesId})");
+            $"INSERT INTO users_series (user_id, series_id, chapters_read, last_read_at) VALUES ({userId}, {seriesId}, 0, {DateTime.UtcNow})");
+        }
+
+        public async Task DeleteUserSeriesByIds(int userId, int seriesId)
+        {
+            int affectedRows = await _context.Database.ExecuteSqlInterpolatedAsync(
+            $"DELETE FROM users_series WHERE user_id = {userId} AND series_id = {seriesId}");
+
+            Console.WriteLine($"userId: {userId} seriesId: {seriesId}");
+            Console.WriteLine($"Verwijderde records: {affectedRows}");
         }
 
         public async Task<List<UserSeries>> GetUserSeriesByUserIdAsync(int userId)

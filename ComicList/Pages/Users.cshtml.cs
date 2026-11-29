@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 using Data_Access.Entities;
 using Logic.Services;
-using Presentation.Entities;
 
 namespace Presentation.Pages
 {

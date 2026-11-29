@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 using Data_Access.Entities;
 using Logic.Services;
-using Presentation.Entities;
 
 
 namespace Presentation.Pages
@@ -12,7 +11,7 @@ namespace Presentation.Pages
     public class SeriesModel : PageModel
     {
         public string error = "geen error";
-        private int UserInSessionId = 1;
+        private int UserId = 1;
 
         private readonly SeriesService _seriesService;
 
@@ -37,7 +36,7 @@ namespace Presentation.Pages
         {
             try
             {
-                await _seriesService.ConnectSeriesToUserAsync(UserInSessionId,  seriesId);
+                await _seriesService.ConnectSeriesToUserAsync(UserId,  seriesId);
             }
             catch(Exception ex)
             {
