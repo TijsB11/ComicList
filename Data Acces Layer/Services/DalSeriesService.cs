@@ -48,10 +48,24 @@ namespace Data_Access.Services
             return dalSeries;
         }
 
-        public async Task UpdateChaptersRead(int userId, int seriesId, int chaptersRead)
+        public async Task UpdateChaptersReadAsync(int userId, int seriesId, int chaptersRead)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
             $"UPDATE users_series SET chapters_read = {chaptersRead}, last_read_at = {DateTime.UtcNow} WHERE user_id = {userId} AND series_id = {seriesId};" );
+        }
+
+        public async Task<DalSeries?> GetSeriesByIdAsync(int seriesId)
+        {
+            DalSeries? dalSeries = await _context.DalSeries.FromSqlInterpolated(
+            $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
+            return dalSeries;
+        }
+
+        public async Task<UserSeries?> GetUserSeriesByIdsAsync(int userId, int seriesId)
+        {
+            UserSeries? userSeries = await _context.UserSeries.FromSqlInterpolated(
+            $"SELECT * FROM users_series WHERE user_id = {userId} AND series_id = {seriesId}").FirstOrDefaultAsync();
+            return userSeries;
         }
     }
 }

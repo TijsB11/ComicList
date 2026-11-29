@@ -26,7 +26,7 @@ namespace Presentation.Pages
         {
             try
             {
-                DalUser? user = await _userService.LoginRequest(username, password);
+                DalUser? user = await _userService.LoginRequestAsync(username, password);
 
                 var claims = new List<Claim>
                 {

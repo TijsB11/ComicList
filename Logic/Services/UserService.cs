@@ -18,7 +18,7 @@ namespace Logic.Services
 
         public async Task PostUserAsync(string username, string password, string email)
         {
-            await _dalUserService.PostUser(username, password, email);
+            await _dalUserService.PostUserAsync(username, password, email);
         }
 
         public async Task<DalUser?> GetUserByIdAsync(int id)
@@ -28,7 +28,7 @@ namespace Logic.Services
             return dalUser;
         }
 
-        public async Task<DalUser?> LoginRequest(string username, string password)
+        public async Task<DalUser?> LoginRequestAsync(string username, string password)
         {
             DalUser? dalUser = await _dalUserService.GetUserByUsernameAsync(username);
 

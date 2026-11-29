@@ -70,23 +70,47 @@ namespace Logic.Services
 
             List<Series> series = new List<Series>();
 
-            dalSeries = dalSeries.OrderBy(s => s.SeriesId).ToList();
-            userSeries = userSeries.OrderBy(s => s.SeriesId).ToList();
+            dalSeries = dalSeries.OrderBy(ds => ds.SeriesId).ToList();
+            userSeries = userSeries.OrderBy(us => us.SeriesId).ToList();
 
             int i = 0;
 
             foreach (DalSeries ds in dalSeries)
             {
                 UserSeries us = userSeries[i];
-                series.Add(new Series(ds.SeriesId, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover, us.LastReadAt, us.ChaptersRead, us.Website, us.Notes, us.UserRating));
+                series.Add(new Series(ds.SeriesId, true, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover, us.LastReadAt, us.ChaptersRead, us.Website, us.Notes, us.UserRating));
                 i++;
             }
             return series;
         }
-
-        public async Task UpdateChaptersRead(int userId, int seriesId, int chaptersRead)
+        // 
+        public async Task UpdateChaptersReadAsync(int userId, int seriesId, int chaptersRead)
         {
-            await _dalSeriesService.UpdateChaptersRead(userId, seriesId, chaptersRead);
+            await _dalSeriesService.UpdateChaptersReadAsync(userId, seriesId, chaptersRead);
+        }
+
+        // SeriesPage
+        public async Task<Series> GetSeriesPageInformationAsync(int userId, int seriesId)
+        {
+            DalSeries? ds = await _dalSeriesService.GetSeriesByIdAsync(seriesId);
+
+            if (ds == null)
+            {
+                throw new Exception("Series not found");
+            }
+
+            UserSeries? us = await _dalSeriesService.GetUserSeriesByIdsAsync(userId, seriesId);
+
+            if (us == null)
+            {
+                Series series = new Series(ds.SeriesId, false, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover, null, null, null, null, null);
+                return series;
+            }
+            else
+            {
+                Series series = new Series(ds.SeriesId, true, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover, us.LastReadAt, us.ChaptersRead, us.Website, us.Notes, us.UserRating);
+                return series;
+            }
         }
     }
 }

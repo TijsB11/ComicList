@@ -8,6 +8,7 @@ namespace Logic.Models
     public class Series
     {
         public int SeriesId { get; set; }
+        public bool Connected { get; set; }
         public string Title { get; set; }
         public string? Description { get; set; }
         public string? Genre { get; set; }
@@ -20,9 +21,10 @@ namespace Logic.Models
         public int? UserRating { get; set; }
 
 
-        public Series(int seriesId, string title, string? description, string? genre, int? rating, string? cover, DateTime? lastReadAt, int? chaptersRead, string? website, string? notes, int? userRating)
+        public Series(int seriesId, bool connected, string title, string? description, string? genre, int? rating, string? cover, DateTime? lastReadAt, int? chaptersRead, string? website, string? notes, int? userRating)
         {
             this.SeriesId = seriesId;
+            this.Connected = connected;
             this.Title = title;
             this.Description = description;
             this.Genre = genre;

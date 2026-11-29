@@ -14,7 +14,7 @@ namespace Data_Access.Services
         {
             _context = context;
         }
-        public async Task PostUser(string username, string password, string email)
+        public async Task PostUserAsync(string username, string password, string email)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
             $"INSERT INTO users (username, password_hash, email) VALUES ({username}, {password}, {email})");

@@ -20,31 +20,24 @@ namespace Presentation.Pages
 
         public async Task OnGetAsync()
         {
-            await LoadSeries();
+            await LoadSeriesAsync();
         }
 
-        public async Task LoadSeries()
+        public async Task LoadSeriesAsync()
         {
             Series = await _seriesService.GetAllSeriesByUserIdAsync(UserInSessionId);
         }
 
-        public async Task<IActionResult> OnPostUpdateChaptersRead(int seriesId, int chaptersRead)
+        public async Task<IActionResult> OnPostUpdateChaptersReadAsync(int seriesId, int chaptersRead)
         {
-            await _seriesService.UpdateChaptersRead(UserInSessionId, seriesId, chaptersRead);
+            await _seriesService.UpdateChaptersReadAsync(UserInSessionId, seriesId, chaptersRead);
             return RedirectToPage();
         }
 
-        public async Task<IActionResult> OnPostChaptersReadPlusOne(int seriesId, int chaptersRead)
+        public async Task<IActionResult> OnPostChaptersReadWithButtonAsync(int seriesId, int chaptersRead, int change)
         {
-            chaptersRead++;
-            await _seriesService.UpdateChaptersRead(UserInSessionId, seriesId, chaptersRead);
-            return RedirectToPage();
-        }
-
-        public async Task<IActionResult> OnPostChaptersReadMinusOne(int seriesId, int chaptersRead)
-        {
-            chaptersRead--;
-            await _seriesService.UpdateChaptersRead(UserInSessionId, seriesId, chaptersRead);
+            chaptersRead += change;
+            await _seriesService.UpdateChaptersReadAsync(UserInSessionId, seriesId, chaptersRead);
             return RedirectToPage();
         }
     }
