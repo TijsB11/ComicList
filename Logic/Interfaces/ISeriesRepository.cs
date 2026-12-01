@@ -1,0 +1,16 @@
+﻿using Logic.Models;
+
+namespace Logic.Interfaces
+{
+    public interface ISeriesRepository
+    {
+        Task DeleteUserSeriesByIdsAsync(int userId, int seriesId);
+        Task<Series> GetSeriesByIdsAsync(int userId, int seriesId);
+        Task<Series?> GetSeriesByIdAsync(int seriesId);
+        Task<List<Series>> GetSeriesByUserIdAsync(int userId);
+        Task PostSeriesAsync(string title);
+        Task PostUserSeriesAsync(int userId, int seriesId);
+        Task UpdateChaptersReadAsync(int userId, int seriesId, int chaptersRead);
+        Task UpdateSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover);
+    }
+}

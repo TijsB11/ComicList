@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 
-using Data_Access.Entities;
+using Logic.Models;
 using Logic.Services;
 
 namespace Presentation.Pages
@@ -10,7 +10,7 @@ namespace Presentation.Pages
     public class UsersModel : PageModel
     {
 
-        public DalUser? UserInformation { get; set; }
+        public User? UserInformation { get; set; }
 
         private readonly UserService _userService;
 

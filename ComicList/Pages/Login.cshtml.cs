@@ -1,10 +1,11 @@
-using Data_Access.Entities;
-using Logic.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
+
+using Logic.Models;
+using Logic.Services;
 
 namespace Presentation.Pages
 {
@@ -26,7 +27,7 @@ namespace Presentation.Pages
         {
             try
             {
-                DalUser? user = await _userService.LoginRequestAsync(username, password);
+                User? user = await _userService.LoginRequestAsync(username, password);
 
                 var claims = new List<Claim>
                 {

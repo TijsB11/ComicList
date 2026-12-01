@@ -1,18 +1,20 @@
 using Data_Access.Data;
 using Data_Access.Services;
+using Logic.Interfaces;
 using Logic.Services;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.EntityFrameworkCore;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddRazorPages();
 
+builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<ISeriesRepository, SeriesRepository>();
+
 builder.Services.AddScoped<UserService>();
-builder.Services.AddScoped<DalUserService>();
 builder.Services.AddScoped<SeriesService>();
-builder.Services.AddScoped<DalSeriesService>();
 
 builder.Services.AddDbContext<ComicListContext>(options =>
     options.UseNpgsql(

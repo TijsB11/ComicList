@@ -4,13 +4,17 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using static System.Net.Mime.MediaTypeNames;
+
+using Logic.Interfaces;
+using Logic.Models;
 
 namespace Data_Access.Services
 {
-    public class DalUserService
+    public class UserRepository : IUserRepository
     {
         private readonly ComicListContext _context;
-        public DalUserService(ComicListContext context) 
+        public UserRepository(ComicListContext context)
         {
             _context = context;
         }
@@ -20,26 +24,24 @@ namespace Data_Access.Services
             $"INSERT INTO users (username, password_hash, email) VALUES ({username}, {password}, {email})");
         }
 
-        public async Task<DalUser?> GetUserByIdAsync(int userId)
+        public async Task<User?> GetUserByIdAsync(int userId)
         {
-            DalUser? UserInformation;
-
-            UserInformation = await _context.DalUsers.FromSqlInterpolated(
+            DalUser? du = await _context.DalUsers.FromSqlInterpolated(
                 $"SELECT * FROM users WHERE user_id = {userId}").FirstOrDefaultAsync();
 
-            return UserInformation;
+            User user = new User(du.UserId, du.Username, du.Password, du.Email);
+
+            return user;
         }
 
-        public async Task<DalUser?> GetUserByUsernameAsync(string username)
+        public async Task<User?> GetUserByUsernameAsync(string username)
         {
-            Console.WriteLine("8");
-            DalUser? UserInformation;
-
-            UserInformation = await _context.DalUsers.FromSqlInterpolated(
+            DalUser? du = await _context.DalUsers.FromSqlInterpolated(
                 $"SELECT * FROM users WHERE username = {username}").FirstOrDefaultAsync();
-            Console.WriteLine("9");
 
-            return UserInformation;
+            User user = new User(du.UserId, du.Username, du.Password, du.Email);
+
+            return user;
         }
     }
 }

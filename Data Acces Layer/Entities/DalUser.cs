@@ -22,6 +22,6 @@ namespace Data_Access.Entities
             this.Password = password;
             this.Email = email;
         }
-        
+
     }
 }

@@ -1,46 +1,44 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-
-using Data_Access.Services;
-using Data_Access.Entities;
+using Logic.Interfaces;
 using Logic.Models;
 
 namespace Logic.Services
 {
     public class UserService
     {
-        private readonly DalUserService _dalUserService;
-        public UserService(DalUserService dalUserService) 
+        private readonly IUserRepository _userRepository;
+        public UserService(IUserRepository dalUserService) 
         {
-            _dalUserService = dalUserService;
+            _userRepository = dalUserService;
         }
 
         public async Task PostUserAsync(string username, string password, string email)
         {
-            await _dalUserService.PostUserAsync(username, password, email);
+            await _userRepository.PostUserAsync(username, password, email);
         }
 
-        public async Task<DalUser?> GetUserByIdAsync(int id)
+        public async Task<User?> GetUserByIdAsync(int id)
         {
-            DalUser? dalUser = await _dalUserService.GetUserByIdAsync(id);
+            User? User = await _userRepository.GetUserByIdAsync(id);
 
-            return dalUser;
+            return User;
         }
 
-        public async Task<DalUser?> LoginRequestAsync(string username, string password)
+        public async Task<User?> LoginRequestAsync(string username, string password)
         {
-            DalUser? dalUser = await _dalUserService.GetUserByUsernameAsync(username);
+            User? user = await _userRepository.GetUserByUsernameAsync(username);
 
-            if (dalUser == null)
+            if (user == null)
             {
                 throw new ArgumentException("user not found");
             }
-            if (dalUser.Password != password)
+            if (user.Password != password)
             {
                 throw new ArgumentException("wrong password");
             }
-            return dalUser;
+            return user;
         }
     }
 }

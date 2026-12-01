@@ -1,15 +1,16 @@
-using Data_Access.Entities;
-using Logic.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
+
+using Logic.Services;
+using Logic.Models;
 
 namespace Presentation.Pages
 {
     public class IndexModel : PageModel
     {
         private int UserInSessionId = 1;
-        public List<Logic.Models.Series> Series = new();
+        public List<Series> Series = new();
 
         private readonly SeriesService _seriesService;
         public IndexModel(SeriesService seriesService)
