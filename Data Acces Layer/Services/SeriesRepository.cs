@@ -18,34 +18,38 @@ namespace Data_Access.Services
             _context = context;
         }
 
-        public async Task PostSeriesAsync(string title)
+        public async Task<Series> PostSeriesAsync(string title)
         {
-            await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO series (title) VALUES ({title})");
+            DalSeries ds = await _context.DalSeries.FromSqlInterpolated(
+                $"INSERT INTO series (title) VALUES ({title})").SingleAsync();
+
+            Series series = new Series(ds.SeriesId, false, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover);
+
+            return series;
         }
 
         public async Task UpdateSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"UPDATE series SET title = {title}, description = {description}, genre = {genre}, cover = {cover} WHERE series_id = {seriesId}");
+                $"UPDATE series SET title = {title}, description = {description}, genre = {genre}, cover = {cover} WHERE series_id = {seriesId}");
         }
 
         public async Task PostUserSeriesAsync(int userId, int seriesId)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"INSERT INTO users_series (user_id, series_id, chapters_read) VALUES ({userId}, {seriesId}, 0)");
+                $"INSERT INTO users_series (user_id, series_id, chapters_read) VALUES ({userId}, {seriesId}, 0)");
         }
 
         public async Task DeleteUserSeriesByIdsAsync(int userId, int seriesId)
         {
             int affectedRows = await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"DELETE FROM users_series WHERE user_id = {userId} AND series_id = {seriesId}");
+                $"DELETE FROM users_series WHERE user_id = {userId} AND series_id = {seriesId}");
         }
 
         public async Task<List<Series>> GetSeriesByUserIdAsync(int userId)
         {
             List<UserSeries> userSeries = await _context.UserSeries.FromSqlInterpolated(
-            $"SELECT * FROM users_series WHERE user_id = {userId}").ToListAsync();
+                $"SELECT * FROM users_series WHERE user_id = {userId}").ToListAsync();
 
             if (userSeries.Count == 0)
             {
@@ -60,7 +64,7 @@ namespace Data_Access.Services
             }
 
             List<DalSeries> dalSeries = await _context.DalSeries.FromSqlInterpolated(
-            $"SELECT * FROM series WHERE series_id = ANY ({seriesIds.ToArray()})").ToListAsync(); ;
+                $"SELECT * FROM series WHERE series_id = ANY ({seriesIds.ToArray()})").ToListAsync();
 
             List<Series> series = new List<Series>();
 
@@ -81,53 +85,61 @@ namespace Data_Access.Services
         public async Task UpdateChaptersReadAsync(int userId, int seriesId, int chaptersRead)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(
-            $"UPDATE users_series SET chapters_read = {chaptersRead}, last_read_at = {DateTime.UtcNow} WHERE user_id = {userId} AND series_id = {seriesId};");
+                $"UPDATE users_series SET chapters_read = {chaptersRead}, last_read_at = {DateTime.UtcNow} WHERE user_id = {userId} AND series_id = {seriesId};");
         }
 
         public async Task<Series?> GetSeriesByIdAsync(int seriesId)
         {
             DalSeries? ds = await _context.DalSeries.FromSqlInterpolated(
-            $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
+                $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
 
             if (ds == null)
             {
                 throw new Exception("Series not found");
             }
             
-            Series series = new Series(ds.SeriesId, false, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover, null, null, null, null, null);
+            Series series = new Series(ds.SeriesId, false, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover);
             return series;
         }
 
         public async Task<Series> GetSeriesByIdsAsync(int userId, int seriesId)
         {
             DalSeries? ds = await _context.DalSeries.FromSqlInterpolated(
-            $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
-
-            Console.WriteLine($"gevraagde serie: {ds.Title}");
+                $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
 
             if (ds == null)
             {
-                Console.WriteLine("ds == null");
                 throw new Exception("Series not found");
             }
 
-            Console.WriteLine("ds != null");
-
             UserSeries? us = await _context.UserSeries.FromSqlInterpolated(
-            $"SELECT * FROM users_series WHERE user_id = {userId} AND series_id = {seriesId}").FirstOrDefaultAsync();
+                $"SELECT * FROM users_series WHERE user_id = {userId} AND series_id = {seriesId}").FirstOrDefaultAsync();
             
             if (us == null)
             {
-                Console.WriteLine("us == null");
-                Series series = new Series(ds.SeriesId, false, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover, null, null, null, null, null);
+                Series series = new Series(ds.SeriesId, false, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover);
                 return series;
             }
             else
             {
-                Console.WriteLine("us != null");
                 Series series = new Series(ds.SeriesId, true, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover, us.LastReadAt, us.ChaptersRead, us.Website, us.Notes, us.UserRating);
                 return series;
             }
+        }
+
+        public async Task<List<Series>> GetUnfollowedSeriesByUserIdAsync(int userId)
+        {
+            List<DalSeries> dalSeries = await _context.DalSeries.FromSqlInterpolated(
+                $" SELECT * FROM series s WHERE NOT EXISTS (SELECT 1 FROM users_series us WHERE us.series_id = s.series_id AND us.user_id = {userId})").ToListAsync();
+
+            List<Series> series = new List<Series>();
+
+            foreach(DalSeries ds in dalSeries)
+            {
+                series.Add(new Series(ds.SeriesId, false, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover));
+            }
+
+            return series;
         }
     }
 }

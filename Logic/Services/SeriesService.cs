@@ -15,9 +15,11 @@ namespace Logic.Services
             _seriesRepository = iSeriesRepository;
         }
 
-        public async Task MakeNewSeriesAsync(string title)
+        public async Task<Series> MakeNewSeriesAsync(string title)
         {
-            await _seriesRepository.PostSeriesAsync(title);
+            Series series = await _seriesRepository.PostSeriesAsync(title);
+
+            return series;
         }
 
         public async Task EditSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover)
@@ -63,6 +65,13 @@ namespace Logic.Services
             {
                 throw new Exception("Series not found");
             }
+
+            return series;
+        }
+
+        public async Task<List<Series>> GetAllNonFollowedSeriesAsync(int userId)
+        {
+            List<Series> series = await _seriesRepository.GetUnfollowedSeriesByUserIdAsync(userId);
 
             return series;
         }

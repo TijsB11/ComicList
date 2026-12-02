@@ -30,5 +30,16 @@
             this.Notes = notes;
             this.UserRating = userRating;
         }
+
+        public Series(int seriesId, bool connected, string title, string? description, string? genre, int? rating, string? cover)
+        {
+            this.SeriesId = seriesId;
+            this.Connected = connected;
+            this.Title = title;
+            this.Description = description;
+            this.Genre = genre;
+            this.Rating = rating;
+            this.Cover = cover;
+        }
     }
 }

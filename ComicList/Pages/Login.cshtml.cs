@@ -25,29 +25,36 @@ namespace Presentation.Pages
 
         public async Task<IActionResult> OnPostLogin(string username, string password)
         {
+            User? user;
             try
             {
-                User? user = await _userService.LoginRequestAsync(username, password);
-
-                var claims = new List<Claim>
-                {
-                    new Claim(ClaimTypes.NameIdentifier,user.UserId.ToString()),
-                    new Claim(ClaimTypes.Name,user.Username)
-                };
-
-                var identity = new ClaimsIdentity(claims,CookieAuthenticationDefaults.AuthenticationScheme);
-
-                var principal = new ClaimsPrincipal(identity);
-
-                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,principal);
-
-                return RedirectToPage("/Users");
+                user = await _userService.LoginRequestAsync(username, password);
             }
             catch (Exception ex)
             {
                 LoginError = ex.Message;
                 return Page();
             }
+
+            if (user == null)
+            {
+                LoginError = "user not found";
+                return Page();
+            }
+
+            var claims = new List<Claim>
+            {
+                new Claim(ClaimTypes.NameIdentifier,user.UserId.ToString()),
+                new Claim(ClaimTypes.Name,user.Username)
+            };
+
+            var identity = new ClaimsIdentity(claims,CookieAuthenticationDefaults.AuthenticationScheme);
+
+            var principal = new ClaimsPrincipal(identity);
+
+            await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,principal);
+
+            return RedirectToPage("/Users");
         }
     }
 }

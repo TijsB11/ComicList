@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
-using Microsoft.EntityFrameworkCore;
 
 using Logic.Services;
 using Logic.Models;
@@ -36,10 +35,8 @@ namespace Presentation.Pages
 
         public async Task<IActionResult> OnPostChaptersReadWithButtonAsync(int seriesId, int chaptersRead, int change)
         {
-            chaptersRead += change;
-            await _seriesService.UpdateChaptersReadAsync(UserInSessionId, seriesId, chaptersRead);
+            await _seriesService.UpdateChaptersReadAsync(UserInSessionId, seriesId, chaptersRead += change);
             return RedirectToPage();
         }
     }
 }
- 

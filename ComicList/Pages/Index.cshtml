@@ -17,35 +17,39 @@
         {
             foreach (Logic.Models.Series series in Model.Series)
             {
-				<a asp-page="/SeriesPage"
-				   asp-route-seriesId="@series.SeriesId">
-					@series.Title
-				</a>
+                <a asp-page="/SeriesPage"
+                   asp-route-seriesId="@series.SeriesId">
+                    @series.Title
+                </a>
                 <br />
-                    <form method="post" asp-page-handler="UpdateChaptersRead">
-                        <input type="hidden" name="seriesId" value="@series.SeriesId" />
-                        <input type="number"
-                            name="chaptersRead"
-                            value="@series.ChaptersRead"
-                            onchange="this.form.submit()" />
-                    </form>
-
-                <form method="post" asp-page-handler="ChaptersReadWithButton">
+                <form method="post" asp-page-handler="UpdateChaptersRead">
                     <input type="hidden" name="seriesId" value="@series.SeriesId" />
-                    <input type="hidden" name="chaptersRead" value="@series.ChaptersRead" />
-                    <input type="hidden" name="change" value="1" />
+                    <input type="number"
+                           name="chaptersRead"
+                           value="@series.ChaptersRead"
+                           onchange="this.form.submit()" />
+                </form>
 
-                        <button type="submit">+1</button>
-                    </form>
-
+                <div style="display: flex; gap: 5px; align-items: center; justify-content: center;">
                     <form method="post" asp-page-handler="ChaptersReadWithButton">
-                    <input type="hidden" name="seriesId" value="@series.SeriesId" />
-                    <input type="hidden" name="chaptersRead" value="@series.ChaptersRead" />
+                        <input type="hidden" name="seriesId" value="@series.SeriesId" />
+                        <input type="hidden" name="chaptersRead" value="@series.ChaptersRead" />
                         <input type="hidden" name="change" value="-1" />
 
                         <button type="submit">-1</button>
                     </form>
+
+					<form method="post" asp-page-handler="ChaptersReadWithButton">
+						<input type="hidden" name="seriesId" value="@series.SeriesId" />
+						<input type="hidden" name="chaptersRead" value="@series.ChaptersRead" />
+						<input type="hidden" name="change" value="1" />
+
+						<button type="submit">+1</button>
+					</form>
+                </div>
+
                 <b>@series.LastReadAt?.ToLocalTime().ToString("dd-MM-yyyy | HH:mm")</b>
+                <br />
                 <br />
             }
         }
