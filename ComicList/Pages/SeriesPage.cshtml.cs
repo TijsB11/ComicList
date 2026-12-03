@@ -47,5 +47,12 @@ namespace Presentation.Pages
             await _seriesService.DisconnectSeriesToUserAsync(userId, seriesId);
             return RedirectToPage("/SeriesPage", new { seriesId = seriesId });
         }
+
+        public async Task<IActionResult> OnPostUpdateSeriesAsync(int seriesId, bool connected, string title, string description, string genre, string cover)
+        {
+            UpdateSeries series = new UpdateSeries(seriesId, connected, title, description, genre, cover);
+            await _seriesService.UpdateSeriesAsync(series);
+            return RedirectToPage("/SeriesPage", new { seriesId = seriesId });
+        }
     }
 }

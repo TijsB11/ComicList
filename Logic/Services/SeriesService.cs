@@ -22,9 +22,10 @@ namespace Logic.Services
             return series;
         }
 
-        public async Task EditSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover)
+        public async Task UpdateSeriesAsync(UpdateSeries series)
         {
-            await _seriesRepository.UpdateSeriesAsync(seriesId, title, description, genre, cover);
+            
+            await _seriesRepository.UpdateSeriesAsync(series);
         }
 
         public async Task ConnectSeriesToUserAsync(int userId, int seriesId)

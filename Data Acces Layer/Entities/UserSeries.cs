@@ -27,5 +27,16 @@ namespace Data_Access.Entities
             this.Notes = notes;
             this.UserRating = userRating;
         }
+
+        public UserSeries(int userId, int seriesId, DateTime? lastReadAt, int? chaptersRead, string? website, string? notes, int? userRating)
+        {
+            this.UserId = userId;
+            this.SeriesId = seriesId;
+            this.LastReadAt = lastReadAt;
+            this.ChaptersRead = chaptersRead;
+            this.Website = website;
+            this.Notes = notes;
+            this.UserRating = userRating;
+        }
     }
 }
