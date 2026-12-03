@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Logic.Models
+namespace Logic.DTOs
 {
     public class UpdateSeries
     {

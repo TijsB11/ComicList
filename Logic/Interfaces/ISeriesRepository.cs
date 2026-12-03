@@ -1,10 +1,12 @@
-﻿using Logic.Models;
+﻿using Logic.DTOs;
+using Logic.Models;
 
 namespace Logic.Interfaces
 {
     public interface ISeriesRepository
     {
         Task DeleteUserSeriesByIdsAsync(int userId, int seriesId);
+        Task<bool> DoesSeriesExist(int seriesId);
         Task<Series> GetSeriesByIdsAsync(int userId, int seriesId);
         Task<Series?> GetSeriesByIdAsync(int seriesId);
         Task<List<Series>> GetSeriesByUserIdAsync(int userId);

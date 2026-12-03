@@ -18,6 +18,17 @@ namespace Data_Access.Services
         {
             _context = context;
         }
+
+        public async Task<bool> DoesUserExist(int userId)
+        {
+            DalUser? dalUser = await _context.DalUsers.FromSqlInterpolated(
+                $"SELECT * FROM users WHERE user_id = {userId}").FirstOrDefaultAsync();
+
+            if (dalUser == null)
+                return false;
+            return true;
+        }
+
         public async Task PostUserAsync(string username, string password, string email)
         {
             await _context.Database.ExecuteSqlInterpolatedAsync(

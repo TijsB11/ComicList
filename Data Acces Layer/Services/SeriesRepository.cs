@@ -1,5 +1,6 @@
 ﻿using Data_Access.Data;
 using Data_Access.Entities;
+using Logic.DTOs;
 using Logic.Interfaces;
 using Logic.Models;
 using Microsoft.EntityFrameworkCore;
@@ -19,12 +20,12 @@ namespace Data_Access.Services
         }
 
         //private converters
-        private Series ConvertToSeries(DalSeries dalSeries)
+        private Series ConvertToSeries(SeriesRepo dalSeries)
         {
             return new Series(dalSeries.SeriesId, false, dalSeries.Title, dalSeries.Description, dalSeries.Genre, dalSeries.Rating, dalSeries.Cover);
         }
 
-        private Series ConvertToSeries(DalSeries dalSeries, UserSeries? userSeries = null)
+        private Series ConvertToSeries(SeriesRepo dalSeries, UserSeries? userSeries = null)
         {
             if (userSeries == null)
                 return ConvertToSeries(dalSeries);
@@ -37,9 +38,9 @@ namespace Data_Access.Services
             return new Series(updateSeries.SeriesId, false, updateSeries.Title, updateSeries.Description, updateSeries.Genre, updateSeries.Rating, updateSeries.Cover);
         }
 
-        private DalSeries ConvertToDalSeries(Series series)
+        private SeriesRepo ConvertToDalSeries(Series series)
         {
-            return new DalSeries(series.SeriesId, series.Title, series.Description, series.Genre, series.Rating, series.Cover);
+            return new SeriesRepo(series.SeriesId, series.Title, series.Description, series.Genre, series.Rating, series.Cover);
         }
 
         private UserSeries ConvertToUserSeries(int userId, Series series)
@@ -48,12 +49,19 @@ namespace Data_Access.Services
         }
 
         //public methods
+        public async Task<bool> DoesSeriesExist(int seriesId)
+        {
+            SeriesRepo? seriesRepo = await _context.DalSeries.FromSqlInterpolated(
+                $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
+
+            if (seriesRepo == null)
+                return false;
+            return true;
+        }
         public async Task<Series> PostSeriesAsync(string title)
         {
-            DalSeries dalSeries = _context.DalSeries.FromSqlInterpolated(
-                $"INSERT INTO series (title) VALUES ({title}) RETURNING *").AsEnumerable().Single();
-
-            return ConvertToSeries(dalSeries);
+            return ConvertToSeries(_context.DalSeries.FromSqlInterpolated(
+                $"INSERT INTO series (title) VALUES ({title}) RETURNING *").AsEnumerable().Single());
         }
 
         public async Task UpdateSeriesAsync(UpdateSeries series)
@@ -81,18 +89,14 @@ namespace Data_Access.Services
                 $"SELECT * FROM users_series WHERE user_id = {userId}").ToListAsync();
 
             if (userSeries.Count == 0)
-            {
                 return new List<Series>();
-            }
 
             List<int> seriesIds = new List<int>();
 
             foreach (UserSeries us in userSeries)
-            {
                 seriesIds.Add(us.SeriesId);
-            }
 
-            List<DalSeries> dalSeries = await _context.DalSeries.FromSqlInterpolated(
+            List<SeriesRepo> dalSeries = await _context.DalSeries.FromSqlInterpolated(
                 $"SELECT * FROM series WHERE series_id = ANY ({seriesIds.ToArray()})").ToListAsync();
 
             List<Series> series = new List<Series>();
@@ -102,10 +106,9 @@ namespace Data_Access.Services
 
             int i = 0;
 
-            foreach (DalSeries dalseries in dalSeries)
+            foreach (SeriesRepo dalseries in dalSeries)
             {
-                UserSeries us = userSeries[i];
-                series.Add(ConvertToSeries(dalseries, us));
+                series.Add(ConvertToSeries(dalseries, userSeries[i]));
                 i++;
             }
 
@@ -120,26 +123,22 @@ namespace Data_Access.Services
 
         public async Task<Series?> GetSeriesByIdAsync(int seriesId)
         {
-            DalSeries? dalSeries = await _context.DalSeries.FromSqlInterpolated(
+            SeriesRepo? dalSeries = await _context.DalSeries.FromSqlInterpolated(
                 $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
 
             if (dalSeries == null)
-            {
                 throw new Exception("Series not found");
-            }
             
             return ConvertToSeries(dalSeries);
         }
 
         public async Task<Series> GetSeriesByIdsAsync(int userId, int seriesId)
         {
-            DalSeries? dalSeries = await _context.DalSeries.FromSqlInterpolated(
+            SeriesRepo? dalSeries = await _context.DalSeries.FromSqlInterpolated(
                 $"SELECT * FROM series WHERE series_id = {seriesId}").FirstOrDefaultAsync();
 
             if (dalSeries == null)
-            {
                 throw new Exception("Series not found");
-            }
 
             UserSeries? userSeries = await _context.UserSeries.FromSqlInterpolated(
                 $"SELECT * FROM users_series WHERE user_id = {userId} AND series_id = {seriesId}").FirstOrDefaultAsync();
@@ -149,15 +148,13 @@ namespace Data_Access.Services
 
         public async Task<List<Series>> GetUnfollowedSeriesByUserIdAsync(int userId)
         {
-            List<DalSeries> dalSeries = await _context.DalSeries.FromSqlInterpolated(
+            List<SeriesRepo> dalSeries = await _context.DalSeries.FromSqlInterpolated(
                 $" SELECT * FROM series s WHERE NOT EXISTS (SELECT 1 FROM users_series userSeries WHERE userSeries.series_id = s.series_id AND userSeries.user_id = {userId})").ToListAsync();
 
             List<Series> series = new List<Series>();
 
-            foreach(DalSeries dalseries in dalSeries)
-            {
+            foreach(SeriesRepo dalseries in dalSeries)
                 series.Add(ConvertToSeries(dalseries));
-            }
 
             return series;
         }

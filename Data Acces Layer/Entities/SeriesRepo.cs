@@ -9,7 +9,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Data_Access.Entities
 {
-    public class DalSeries
+    public class SeriesRepo
     {
         [Key] public int SeriesId { get; set; }
         public string Title { get; set; }
@@ -18,7 +18,7 @@ namespace Data_Access.Entities
         public int? Rating { get; set; }
         public string? Cover { get; set; }
 
-        public DalSeries(int seriesId, string title, string? description, string? genre, int? rating, string? cover)
+        public SeriesRepo(int seriesId, string title, string? description, string? genre, int? rating, string? cover)
         {
             this.SeriesId = seriesId;
             this.Title = title;

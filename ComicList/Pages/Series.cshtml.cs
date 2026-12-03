@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-
-using Logic.Models;
 using Logic.Services;
+using Logic.DTOs;
 
 
 namespace Presentation.Pages

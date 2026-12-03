@@ -27,9 +27,5 @@ namespace Presentation.Pages
         {
             await _userService.PostUserAsync(username, password, email);
         }
-        public async Task OnGetReadUserAsync(int userId)
-        {
-            UserInformation = await _userService.GetUserByIdAsync(userId);
-        }
     }
 }
