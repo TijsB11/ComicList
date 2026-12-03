@@ -20,12 +20,10 @@ namespace Data_Access.Services
 
         public async Task<Series> PostSeriesAsync(string title)
         {
-            DalSeries ds = await _context.DalSeries.FromSqlInterpolated(
-                $"INSERT INTO series (title) VALUES ({title})").SingleAsync();
+            DalSeries ds = _context.DalSeries.FromSqlInterpolated(
+            $"INSERT INTO series (title) VALUES ({title}) RETURNING *").AsEnumerable().Single();
 
-            Series series = new Series(ds.SeriesId, false, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover);
-
-            return series;
+            return new Series(ds.SeriesId, false, ds.Title, ds.Description, ds.Genre, ds.Rating, ds.Cover);
         }
 
         public async Task UpdateSeriesAsync(int seriesId, string? title, string? description, string? genre, string? cover)
