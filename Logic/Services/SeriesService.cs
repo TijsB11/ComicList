@@ -22,12 +22,12 @@ namespace Logic.Services
             return series;
         }
 
-        public async Task UpdateSeriesAsync(UpdateSeries series)
+        public async Task UpdateSeriesAsync(int userId, UpdateSeries series)
         {
             if (!await _seriesRepository.DoesSeriesExist(series.SeriesId))
                 throw new Exception("Series not found");
 
-            await _seriesRepository.UpdateSeriesAsync(series);
+            await _seriesRepository.UpdateSeriesAsync(userId, series);
         }
 
         public async Task ConnectSeriesToUserAsync(int userId, int seriesId)
@@ -46,6 +46,7 @@ namespace Logic.Services
                     throw new Exception("already connected");
                 }
             }
+
             await _seriesRepository.PostUserSeriesAsync(userId, seriesId);
         }
 
@@ -65,6 +66,7 @@ namespace Logic.Services
                 throw new Exception("User not found");
 
             List<Series> series = await _seriesRepository.GetSeriesByUserIdAsync(userId);
+
             return series;
         }
 

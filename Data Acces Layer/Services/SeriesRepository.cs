@@ -20,17 +20,17 @@ namespace Data_Access.Services
         }
 
         //private converters
-        private Series ConvertToSeries(SeriesRepo dalSeries)
+        private Series ConvertToSeries(SeriesRepo seriesRepo)
         {
-            return new Series(dalSeries.SeriesId, false, dalSeries.Title, dalSeries.Description, dalSeries.Genre, dalSeries.Rating, dalSeries.Cover);
+            return new Series(seriesRepo.SeriesId, false, seriesRepo.Title, seriesRepo.Description, seriesRepo.Genre, seriesRepo.Rating, seriesRepo.Cover);
         }
 
-        private Series ConvertToSeries(SeriesRepo dalSeries, UserSeries? userSeries = null)
+        private Series ConvertToSeries(SeriesRepo seriesRepo, UserSeries? userSeries = null)
         {
             if (userSeries == null)
-                return ConvertToSeries(dalSeries);
+                return ConvertToSeries(seriesRepo);
 
-            return new Series(dalSeries.SeriesId, true, dalSeries.Title, dalSeries.Description, dalSeries.Genre, dalSeries.Rating, dalSeries.Cover, userSeries.LastReadAt, userSeries.ChaptersRead, userSeries.Website, userSeries.Notes, userSeries.UserRating);
+            return new Series(seriesRepo.SeriesId, true, seriesRepo.Title, seriesRepo.Description, seriesRepo.Genre, seriesRepo.Rating, seriesRepo.Cover, userSeries.LastReadAt, userSeries.ChaptersRead, userSeries.Website, userSeries.Notes, userSeries.UserRating);
         }
 
         private Series ConvertToSeries(UpdateSeries updateSeries)
@@ -38,7 +38,7 @@ namespace Data_Access.Services
             return new Series(updateSeries.SeriesId, false, updateSeries.Title, updateSeries.Description, updateSeries.Genre, updateSeries.Rating, updateSeries.Cover);
         }
 
-        private SeriesRepo ConvertToDalSeries(Series series)
+        private SeriesRepo ConvertToSeriesRepo(Series series)
         {
             return new SeriesRepo(series.SeriesId, series.Title, series.Description, series.Genre, series.Rating, series.Cover);
         }
@@ -64,11 +64,10 @@ namespace Data_Access.Services
                 $"INSERT INTO series (title) VALUES ({title}) RETURNING *").AsEnumerable().Single());
         }
 
-        public async Task UpdateSeriesAsync(UpdateSeries series)
+        public async Task UpdateSeriesAsync(int userId, UpdateSeries updateSeries)
         {
-            Series dalSeries = ConvertToSeries(series);
             await _context.Database.ExecuteSqlInterpolatedAsync(
-                $"UPDATE series SET title = {dalSeries.Title}, description = {dalSeries.Description}, genre = {dalSeries.Genre}, cover = {dalSeries.Cover} WHERE series_id = {dalSeries.SeriesId}");
+                $"UPDATE series SET title = {updateSeries.Title}, description = {updateSeries.Description}, genre = {updateSeries.Genre}, cover = {updateSeries.Cover} WHERE series_id = {updateSeries.SeriesId}");
         }
 
         public async Task PostUserSeriesAsync(int userId, int seriesId)
@@ -93,22 +92,22 @@ namespace Data_Access.Services
 
             List<int> seriesIds = new List<int>();
 
-            foreach (UserSeries us in userSeries)
-                seriesIds.Add(us.SeriesId);
+            foreach (UserSeries _userSeries in userSeries)
+                seriesIds.Add(_userSeries.SeriesId);
 
-            List<SeriesRepo> dalSeries = await _context.DalSeries.FromSqlInterpolated(
+            List<SeriesRepo> seriesRepo = await _context.DalSeries.FromSqlInterpolated(
                 $"SELECT * FROM series WHERE series_id = ANY ({seriesIds.ToArray()})").ToListAsync();
 
             List<Series> series = new List<Series>();
 
-            dalSeries = dalSeries.OrderBy(ds => ds.SeriesId).ToList();
+            seriesRepo = seriesRepo.OrderBy(ds => ds.SeriesId).ToList();
             userSeries = userSeries.OrderBy(us => us.SeriesId).ToList();
 
             int i = 0;
 
-            foreach (SeriesRepo dalseries in dalSeries)
+            foreach (SeriesRepo _seriesRepo in seriesRepo)
             {
-                series.Add(ConvertToSeries(dalseries, userSeries[i]));
+                series.Add(ConvertToSeries(_seriesRepo, userSeries[i]));
                 i++;
             }
 

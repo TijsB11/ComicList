@@ -14,6 +14,6 @@ namespace Logic.Interfaces
         Task<Series> PostSeriesAsync(string title);
         Task PostUserSeriesAsync(int userId, int seriesId);
         Task UpdateChaptersReadAsync(int userId, int seriesId, int chaptersRead);
-        Task UpdateSeriesAsync(UpdateSeries series);
+        Task UpdateSeriesAsync(int userId, UpdateSeries series);
     }
 }
